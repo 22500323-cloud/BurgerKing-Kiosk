@@ -1,8 +1,24 @@
 package kiosk;
-/*
-주문하기 ->주문완료 메세지 출력 후 종료
-수량 조절하기 -> 항목 수량 출력 -> 수정할 항목 선택 -> 수정할 수량 선택(1<=n<=50)
-삭제하기 -> 항목 수량 출력 -> 삭제할 항목 선택 ->삭제하기 전 확인 받기 ->완료 메세지 출력후 장바구니 돌아오기
-*/
+
+import java.util.ArrayList;
+
 public class Basket {
+    private ArrayList<Menu> menus = new ArrayList<>();
+    public void addMenu(Menu menu){
+        menus.add(menu);
+    }
+    public void printBasket(){
+        for(int i=0; i<menus.size(); i++){
+            System.out.println(menus.get(i).getMenu());
+            System.out.println(menus.get(i).getPrice());
+        }
+    }
+
+    public int getTotalPrice(){
+        int totalPrice = 0;
+        for(int i=0; i<menus.size() ;i++){
+            totalPrice+=menus.get(i).getPrice();
+        }
+        return totalPrice;
+    }
 }
