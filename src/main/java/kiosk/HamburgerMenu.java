@@ -4,15 +4,10 @@ import camp.nextstep.edu.missionutils.Console;
 
 public class HamburgerMenu {
     public void printMenu(){
-        System.out.println("=====햄버거 메뉴=====");
-        System.out.println("1. 와퍼 (6900원)");
-        System.out.println("2. 큐브 스테이크 와퍼 (8900원)");
-        System.out.println("3. 콰트로 치즈 와퍼 (7900원)");
-        System.out.println("4. 몬스터 와퍼 (9300원)");
-        System.out.println("5. 통새우 와퍼 (7900원)");
-        System.out.println("6. 블랙바베큐 와퍼 (9300원)");
-        System.out.println("메뉴선택 (0을 선택 시 홈으로): ");
-
+        for(int i=0; i<menus.length; i++){
+            System.out.println((i + 1) + ". " + menus[i].getMenu()
+                    + " (" + menus[i].getPrice() + "원)");
+        }
     }
     public int selectMenu() {
         String input = Console.readLine();
@@ -22,4 +17,18 @@ public class HamburgerMenu {
         }
         return menuNumber;
     }
+    
+    public Menu getSelectedMenu(int menuNumber){
+        return menus[menuNumber-1];
+    }
+
+    private Menu[] menus={
+            new Menu ("와퍼", 6900),
+            new Menu("큐브 스테이크 와퍼", 8900),
+            new Menu("콰트로 치즈 와퍼", 7900),
+            new Menu("몬스터 와퍼", 9300),
+            new Menu("통새우 와퍼", 7900),
+            new Menu("블랙바베큐 와퍼", 9300)
+    };
+
 }
