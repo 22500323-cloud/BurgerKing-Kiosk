@@ -1,22 +1,31 @@
 package kiosk;
 
-import camp.nextstep.edu.missionutils.Console;
+import java.util.Scanner;
 
 public class Home {
-    public void printMenu(){
-        for(int i=0; i<menus.length; i++){
+    private Scanner scanner;
+
+    public Home(Scanner scanner) {
+        this.scanner = scanner;
+    }
+
+    public void printMenu() {
+        for (int i = 0; i < menus.length; i++) {
             System.out.println((i + 1) + ". " + menus[i]);
         }
     }
+
     public int selectMenu() {
-        String input = Console.readLine();
+        String input = scanner.nextLine();
         int menuNumber = Integer.parseInt(input);
-        if(menuNumber < 0 || menuNumber > 5){
+
+        if (menuNumber < 1 || menuNumber > 5) {
             throw new IllegalArgumentException("번호를 다시 입력하세요");
         }
         return menuNumber;
     }
-    private String[] menus={
+
+    private String[] menus = {
             "햄버거",
             "사이드",
             "음료",

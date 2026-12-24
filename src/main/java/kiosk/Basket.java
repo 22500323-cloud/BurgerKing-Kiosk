@@ -5,6 +5,9 @@ import java.util.ArrayList;
 public class Basket {
     private ArrayList<Quantity> menus = new ArrayList<>();
     public void addMenu(Quantity quantity){
+        if (quantity.getQuantity() < 1 || quantity.getQuantity() > 50) {
+            throw new IllegalArgumentException("수량은 1~50개까지 입력할 수 있습니다.");
+        }
         for (int i = 0; i < menus.size(); i++){
             if (menus.get(i).getMenu().getMenu()
                     .equals(quantity.getMenu().getMenu())) {
@@ -19,16 +22,15 @@ public class Basket {
                 return;
             }
         }
-        if (quantity.getQuantity() > 50) {
-            throw new IllegalArgumentException("메뉴는 최대 50개까지 담을 수 있습니다.");
-        }
         menus.add(quantity);
     }
     public void printBasket(){
         for(int i=0; i<menus.size(); i++){
-            System.out.println(menus.get(i).getMenu().getMenu());
-            System.out.println(menus.get(i).getMenu().getPrice());
-            System.out.println(menus.get(i).getQuantity());
+            System.out.printf("%d. %s | %,d원 | %d개%n",
+                    i + 1,
+                    menus.get(i).getMenu().getMenu(),
+                    menus.get(i).getMenu().getPrice(),
+                    menus.get(i).getQuantity());
         }
     }
 
