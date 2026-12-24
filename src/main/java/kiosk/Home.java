@@ -1,10 +1,26 @@
 package kiosk;
 
-/*
-햄버거, 사이드, 음료, 장바구니, 종료 메뉴 출력
-- 햄버거 || 사이드 || 음료 선택 -> 리스트 출력
-출력된 메뉴중 하나 선택
-선택한 메뉴 장바구니에 담기
-완료 메세지 출력 후 홈 이동*/
+import camp.nextstep.edu.missionutils.Console;
+
 public class Home {
+    public void printMenu(){
+        for(int i=0; i<menus.length; i++){
+            System.out.println((i + 1) + ". " + menus[i]);
+        }
+    }
+    public int selectMenu() {
+        String input = Console.readLine();
+        int menuNumber = Integer.parseInt(input);
+        if(menuNumber < 0 || menuNumber > 5){
+            throw new IllegalArgumentException("번호를 다시 입력하세요");
+        }
+        return menuNumber;
+    }
+    private String[] menus={
+            "햄버거",
+            "사이드",
+            "음료",
+            "장바구니",
+            "종료"
+    };
 }
